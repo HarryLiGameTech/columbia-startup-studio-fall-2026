@@ -6,38 +6,39 @@ Fill this in before spending a dollar. Commit it to your team folder, then launc
 
 ## 1. Question
 
-"Should we use Meta ads promoting our live web app (https://astrapath-milstein.fly.dev/) to acquire campus indoor-navigation users during our public rollout while App Store review is pending, or rely instead on direct campus and building outreach?"
+"Should we use Meta ads to grow the AstraPath waitlist (https://astrapath-indoornav.netlify.app/) with campus indoor-navigation users during our public rollout while App Store review is pending, or rely instead on direct campus and building outreach?"
 
 ## 2. Hypothesis
 
-"At least 6% of visitors from Columbia and Barnard students and NYC campus visitors who see the promise of instant turn-by-turn indoor navigation from existing 2D floor plans (no hardware or App Store download needed via the AstraPath web app) will sign up on https://astrapath-milstein.fly.dev/."
+"At least 6% of visitors from Columbia and Barnard students and NYC campus visitors who see the promise of instant turn-by-turn indoor navigation from existing 2D floor plans (no hardware or App Store download needed) will join the AstraPath waitlist on https://astrapath-indoornav.netlify.app/."
 
 ## 3. The One Variable
 
-**What we're testing:** The promise and value proposition ("Navigate indoor buildings instantly from 2D floor plans via our web app — no hardware or app download needed") and whether it drives real user signups on https://astrapath-milstein.fly.dev/.
+**What we're testing:** The promise and value proposition ("Navigate indoor buildings instantly from 2D floor plans — no hardware or app download needed") and whether it drives waitlist signups on https://astrapath-indoornav.netlify.app/.
 
-**Everything we hold fixed:** Landing page and web app (https://astrapath-milstein.fly.dev/), free web app access offer, target audience (Morningside Heights and NYC college students and campus visitors), $100 lifetime budget, 7-day campaign window (Dec 5, 2026 to Dec 12, 2026), and Meta placements.
+**Everything we hold fixed:** Landing page and waitlist form (the https://astrapath-indoornav.netlify.app/ homepage, unchanged since HW6), free access offer, target audience (Morningside Heights and NYC college students and campus visitors), $100 lifetime budget, 7-day campaign window (Dec 5, 2026 to Dec 12, 2026), and Meta placements.
 
 ## 4. Audience
 
 **Platform and targeting:** Meta (Instagram and Facebook) targeting adults ages 18–30 around Morningside Heights / Columbia University and Barnard College in New York, NY, with interests in university life, campus events, study/building spaces, and navigation or productivity apps.
 
-**Why this audience:** Because our live web app (https://astrapath-milstein.fly.dev/) supports campus and Milstein indoor navigation and we currently have zero users, local students and campus visitors are immediate users who experience indoor wayfinding friction inside multi-level campus buildings and can test the web app right away while App Store review is pending.
+**Why this audience:** Because AstraPath already supports campus and Milstein indoor navigation (live web app at https://astrapath-milstein.fly.dev/) and we currently have zero users, local students and campus visitors are immediate users who experience indoor wayfinding friction inside multi-level campus buildings and can join the waitlist right away while App Store review is pending.
 
 ## 5. Setup
 
 | | |
 |---|---|
 | **Platform** | Meta (Instagram / Facebook) |
-| **The question this platform can answer** | Do visitors from our target campus audience click through and sign up on https://astrapath-milstein.fly.dev/ when shown our indoor wayfinding promise? |
-| **Campaign objective** | Website Conversions / Traffic |
-| **Ad link** | `https://astrapath-milstein.fly.dev/?utm_source=meta&utm_medium=paid&utm_campaign=astrapath_milstein_dec2026` |
+| **The question this platform can answer** | Do visitors from our target campus audience click through and join our waitlist on https://astrapath-indoornav.netlify.app/ when shown our indoor wayfinding promise? |
+| **Campaign objective** | Traffic (optimize for landing page views). The site has no Meta Pixel, so Meta can't optimize for signups; we count signups ourselves in GA4 and Netlify Forms. |
+| **Ad link** | `https://astrapath-indoornav.netlify.app/?utm_source=meta&utm_medium=paid&utm_campaign=pola_astrapath_ad_dec2026&utm_content=ad1` (lowercase UTMs, following our HW6 convention; the campaign name is separate from our organic `pola_astrapath_dec2026` posts) |
 | **Budget** | $100 as a lifetime (total) budget |
 | **Start date** | Dec 5, 2026 |
 | **End date** | Dec 12, 2026 (7 days) |
-| **What counts as a signup** | Creating an account or completing onboarding signup on https://astrapath-milstein.fly.dev/ |
-| **Where we read signups from** | GA4 Key Event (filtered by `utm_campaign=astrapath_milstein_dec2026`) cross-checked with our astrapath-milstein.fly.dev user records |
-| **Tracking check** | We clicked through our own ad link and saw the visit and the signup arrive: **No** (complete live click-through test and mark Yes before launch) |
+| **What counts as a signup** | Joining the waitlist: submitting the email form on any https://astrapath-indoornav.netlify.app/ page, which lands on the thank-you page |
+| **Where we read signups from** | GA4 property "AstraPath" (account "Pola", measurement ID `G-T6NKRMZNNS`), key event `sign_up` (`method: waitlist`), set up in HW6. Report: Traffic acquisition, Session campaign = `pola_astrapath_ad_dec2026`, Dec 5–12. Cross-check: Netlify Forms submissions with `utm_campaign=pola_astrapath_ad_dec2026`. If the two differ, Netlify Forms wins: GA misses visitors who block it and can count a refreshed thank-you page twice. |
+| **Also tracked (not part of the bar)** | App opens: after joining, the thank-you page offers "Open AstraPath in Milstein" (https://astrapath-milstein.fly.dev/). Each click sends GA4 event `open_app` (Session campaign = `pola_astrapath_ad_dec2026`). It tells us whether ad signups also want to use the live web app now. |
+| **Tracking check** | We clicked through our own ad link and saw the visit and the signup arrive: **No** (open the ad link in a private window, join the waitlist, click "Open AstraPath in Milstein", confirm the visit, `sign_up` and `open_app` in GA4 Realtime and the new row in Netlify Forms, then mark Yes; subtract this test signup from the result) |
 | **Expected clicks (platform estimate)** | 100 (update to 140 or 166 if Meta's estimate is higher prior to launch) |
 
 ## 6. The Bar
@@ -55,11 +56,11 @@ We read the result once, after the end date. Based on 100 expected clicks (2% fl
 
 ## 7. What We'll Do
 
-**If PASS:** Keep running targeted campus rollout acquisition around Milstein and Columbia using the winning creative, onboard initial users for feedback, and use the conversion data in campus pilot and outreach conversations.
+**If PASS:** Keep running targeted campus rollout acquisition around Milstein and Columbia using the winning creative, invite waitlist signups to try the live web app (https://astrapath-milstein.fly.dev/) and give feedback, and use the conversion data in campus pilot and outreach conversations.
 
-**If FAIL:** If click rate is low, our ad hook or campus targeting is off—tighten the hook around indoor campus navigation pain; if clicks arrive without signups (3 or fewer), the landing or signup flow on https://astrapath-milstein.fly.dev/ has friction to fix before spending more.
+**If FAIL:** If click rate is low, our ad hook or campus targeting is off—tighten the hook around indoor campus navigation pain; if clicks arrive without signups (3 or fewer), the landing page or waitlist form on https://astrapath-indoornav.netlify.app/ has friction to fix before spending more.
 
-**If UNCLEAR:** Do not increase ad spend; run 5–8 quick in-person usability tests with students navigating Milstein using https://astrapath-milstein.fly.dev/ to see where drop-off happens.
+**If UNCLEAR:** Do not increase ad spend; run 5–8 quick in-person usability tests with students using https://astrapath-indoornav.netlify.app/ to see where they drop off before joining the waitlist.
 
 ## 8. Stop Rules
 
